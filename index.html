@@ -1,0 +1,173 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Data Communication & Networking — Simple Blog</title>
+  <meta name="description" content="A simple single-file blog about Data Communication and Networking (DCN)." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#9aa6bf;
+      --accent:#00bcd4;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --max-width:1100px;
+      font-family: Inter, system-ui, -apple-system, Roboto, "Segoe UI", Arial;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071026 0%,#081528 100%);color:#e6eef8}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:var(--max-width);margin:32px auto;padding:24px}header.site{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px)}
+.branding{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4dd0e1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#031017}
+h1.site-title{font-size:20px;margin:0}
+p.tagline{margin:0;color:var(--muted);font-size:13px}
+
+main.layout{display:grid;grid-template-columns:1fr 320px;gap:22px;margin-top:22px}
+
+/* posts */
+.posts{display:grid;gap:18px}
+article.post{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.post h2{margin:0 0 8px 0;font-size:18px}
+.meta{font-size:12px;color:var(--muted);margin-bottom:12px}
+.excerpt{line-height:1.5;color:#d6e4f2;margin-bottom:12px}
+.readmore{font-weight:600}
+
+/* sidebar */
+aside.card{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.about h3{margin:0 0 8px 0}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.02);font-size:14px}
+
+footer.sitefoot{margin-top:26px;padding:14px;border-radius:12px;text-align:center;color:var(--muted);font-size:13px}
+
+/* small screen */
+@media (max-width:880px){
+  main.layout{grid-template-columns:1fr;}
+  aside.card{order:2}
+  .container{padding:16px;margin:18px}
+}
+
+/* utility */
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;padding:6px 8px;border-radius:999px;background:var(--glass);color:var(--muted)}
+
+.post-content{display:none;padding-top:12px;color:#cfe6ff}
+.post.expanded .post-content{display:block}
+.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+
+/* tiny code block */
+pre.code{background:#03161f;padding:12px;border-radius:8px;overflow:auto;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;font-size:13px;color:#b8e3ee}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site">
+      <div class="branding">
+        <div class="logo">DC</div>
+        <div>
+          <h1 class="site-title">Data Communication & Networking</h1>
+          <p class="tagline">Practical concepts, explained simply.</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Home</a> &nbsp;•&nbsp; <a href="#topics">Topics</a> &nbsp;•&nbsp; <a href="#about">About</a>
+      </nav>
+    </header><main class="layout">
+  <section class="posts">
+
+    <article class="post" id="post-bits">
+      <h2>1. What is Data Communication?</h2>
+      <div class="meta">Basics • 3 min read • Aug 20, 2025</div>
+      <p class="excerpt">Data communication is the exchange of digital or analog data between two or more devices through a transmission medium such as copper wire, fiber, or air (wireless). This post covers the essential components, types, and a few real-world examples.</p>
+      <div class="tags"><span class="tag">Fundamentals</span><span class="tag">Signals</span><span class="tag">Examples</span></div>
+      <div class="post-content">
+        <h4>Key components</h4>
+        <ul>
+          <li><strong>Sender:</strong> Origin of data (PC, sensor).</li>
+          <li><strong>Receiver:</strong> Destination device.</li>
+          <li><strong>Medium:</strong> Physical path (copper, fiber) or wireless channel.</li>
+          <li><strong>Protocol:</strong> Rules that govern data exchange (TCP/IP, HTTP).</li>
+        </ul>
+        <h4>Types of data transmission</h4>
+        <p>Simple idea: serial vs parallel, synchronous vs asynchronous, simplex/half-duplex/full-duplex.</p>
+        <h4>Real-world example</h4>
+        <p>When you stream a video, your device (sender) packets data which travel through routers and switches (intermediaries) and reach the streaming server (receiver) using TCP/UDP protocols.</p>
+      </div>
+      <p><button class="btn" onclick="togglePost('post-bits')">Toggle details</button></p>
+    </article>
+
+    <article class="post" id="post-networks">
+      <h2>2. Network Models — OSI vs TCP/IP</h2>
+      <div class="meta">Models • 4 min read • Aug 22, 2025</div>
+      <p class="excerpt">Two reference models help us understand networking layers: the 7-layer OSI model and the 4-layer TCP/IP model. Learn which layer does what and why it matters for troubleshooting and design.</p>
+      <div class="tags"><span class="tag">OSI</span><span class="tag">TCP/IP</span></div>
+      <div class="post-content">
+        <h4>Quick comparison</h4>
+        <ol>
+          <li><strong>Application:</strong> Interfaces for software (HTTP, FTP)</li>
+          <li><strong>Transport:</strong> Reliable delivery (TCP) or fast delivery (UDP)</li>
+          <li><strong>Network:</strong> Routing and addressing (IP)</li>
+          <li><strong>Data Link & Physical:</strong> Frames, MAC, wiring</li>
+        </ol>
+        <h4>Why memorize it?</h4>
+        <p>Knowing layers helps you pinpoint where problems occur — e.g., link lights but no IP means OSI layer 3 (Network) issues, not physical wiring.</p>
+        <pre class="code">// sample pseudo-checklist
+
+ping 8.8.8.8  // checks network layer ipconfig /all // checks IP config arp -a       // checks data link cache </pre> </div> <p><button class="btn" onclick="togglePost('post-networks')">Toggle details</button></p> </article>
+
+<article class="post" id="post-routing">
+      <h2>3. Routing & Switching — What's the difference?</h2>
+      <div class="meta">Routing • 5 min read • Aug 25, 2025</div>
+      <p class="excerpt">Switches work at layer 2 and forward frames inside a LAN using MAC addresses. Routers work at layer 3 and forward packets between networks using IP addresses. Here's an easy way to remember and a short example of when to use each.</p>
+      <div class="tags"><span class="tag">Routing</span><span class="tag">Switching</span></div>
+      <div class="post-content">
+        <h4>Memory trick</h4>
+        <p>Switch = local (think office), Router = global (think internet).</p>
+        <h4>Example</h4>
+        <p>To connect two separate office networks, you use a router. To connect computers in the same office, you use a switch. Modern devices often combine both functions (layer 3 switches).</p>
+      </div>
+      <p><button class="btn" onclick="togglePost('post-routing')">Toggle details</button></p>
+    </article>
+
+  </section>
+
+  <aside class="card">
+    <div class="about" id="about">
+      <h3>About this blog</h3>
+      <p class="muted">Short, practical explanations for college students and beginners. Use this single HTML file if you only have a phone — copy, edit, and open in any browser.</p>
+    </div>
+    <hr style="border:none;height:12px;">
+    <div>
+      <h4>Quick links</h4>
+      <ul class="list">
+        <li><a href="#post-bits">What is Data Communication?</a></li>
+        <li><a href="#post-networks">Network Models</a></li>
+        <li><a href="#post-routing">Routing vs Switching</a></li>
+      </ul>
+    </div>
+    <hr style="border:none;height:12px;">
+    <div>
+      <h4>Contact</h4>
+      <p style="margin:0;font-size:13px;color:var(--muted)">Edit this file and add your details.</p>
+    </div>
+  </aside>
+</main>
+
+  </div>  <script>
+    function togglePost(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.classList.toggle('expanded');
+    }
+
+    // small accessibility: expand first post by default on large screens
+    if(window.innerWidth>880) document.getElementById('post-bits').classList.add('expanded');
+  </script></body>
+</html>
